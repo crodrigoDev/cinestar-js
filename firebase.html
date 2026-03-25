@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</titled
+  </head>
+  <body>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+      import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyC6aMh0paED_nm96FnvYjuoI5zk7APA_Pc",
+        authDomain: "cinestar-rodrigo.firebaseapp.com",
+        projectId: "cinestar-rodrigo",
+        storageBucket: "cinestar-rodrigo.firebasestorage.app",
+        messagingSenderId: "651769740309",
+        appId: "1:651769740309:web:6db3499d7af45868bba21c"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const setPeliculas = async() =>{
+        const data = await fetch('http://localhost/cinestar_sweb_php/peliculas')
+        const peliculas = await data.json()
+        peliculas.data.forEach(pelicula => {
+          addDoc(collection(db,'peliculas'), pelicula)
+        })
+      }
+
+      const setCines = async() =>{
+        const data = await fetch('http://localhost/cinestar_sweb_php/cines')
+        const cines = await data.json()
+        cines.data.forEach(async cine => {
+          const peliculas = await fetch(`http://localhost/cinestar_sweb_php/cines/${cine.id}/peliculas`)
+          cine.peliculas = (await peliculas.json()).data
+
+          const tarifas = await fetch(`http://localhost/cinestar_sweb_php/cines/${cine.id}/tarifas`)
+          cine.tarifas = (await tarifas.json()).data
+          addDoc(collection(db,'cines'), cine)
+        })
+
+      }
+
+      setPeliculas()
+      setCines()
+    </script>
+
+  </body>
+</html>
