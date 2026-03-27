@@ -12,7 +12,7 @@ export async function getCines() {
 	        	    <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/cine/${cine.id}.1.jpg" width="227" height="170"/>
             	   	<div class="datos-cine">
        				   	<h4>${cine.RazonSocial}</h4><br/>
-                		<span>${cine.Direccion} - ${cine.Ciudad}<br/><br/>Teléfono: ${cine.Telefonos}</span>
+                		<span>${cine.Direccion} - ${cine.Distrito}<br/><br/>Teléfono: ${cine.Telefonos}</span>
                 	</div>
                 	<br/>
                 	<a href="#/cines/${cine.id}">
@@ -62,7 +62,7 @@ export async function getCine(id) {
         <h2>${datosCine.RazonSocial}</h2>
         <div class="cine-info">
             <div class="cine-info datos">
-                <p>${datosCine.Direccion} - ${datosCine.Ciudad}</p>
+                <p>${datosCine.Direccion} - ${datosCine.Distrito}</p>
                 <p>Teléfono: ${datosCine.Telefonos}</p>
                 <br/>
                 
