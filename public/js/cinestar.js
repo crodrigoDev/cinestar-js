@@ -137,13 +137,15 @@ export async function getPeliculas(id) {
 }
 
 export async function getPelicula(id) {
+    
     let html = '';
     const contenidoInterno = document.getElementById('contenido-interno');
     const querySnapshot = await pelicula(id);
     const datosPelicula = querySnapshot.docs[0].data();
+    let title = datosPelicula.idEstado == 1 ? 'Cartelera' : 'Próximos Estrenos'
 
     html += `
-        <br/><h1>Cartelera</h1><br/>
+        <br/><h1>${title}</h1><br/>
             <div class="contenido-pelicula">
                 <div class="datos-pelicula">
                     <h2>${datosPelicula.Titulo}</h2>
@@ -180,8 +182,3 @@ export async function getPelicula(id) {
     `
     contenidoInterno.innerHTML = html;
 }
-
-window.getCines = getCines;
-window.getCine = getCine;
-window.getPeliculas = getPeliculas;
-window.getPelicula = getPelicula;

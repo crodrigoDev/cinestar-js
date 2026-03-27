@@ -24,7 +24,10 @@ const handleLocation = async () => {
         const id = hash.split('/')[2];
         await getPelicula(id);
     } else {
-        contenidoInterno.innerHTML = '<h2>Página no encontrada</h2>';
+        let path = hash.split('/')[1];
+        path = path.replace(/-/g, ' ');
+        path = path.charAt(0).toUpperCase() + path.slice(1);
+        contenidoInterno.innerHTML = `<h2> ${path} - Página en proceso...</h2>`;
     }
 }
 
