@@ -75,7 +75,7 @@ export async function getCine(id) {
                 </div>
             </div>
             
-            <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/cine/${datosCine.id}.1.jpg" alt="Interior del cine"/>
+            <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/cine/${datosCine.id}.1.jpg" alt="Interior del cine" width="227" height="170"/>
             <br/><br/><h4>Los horarios de cada función están sujetos a cambios sin previo aviso.</h4><br/>
             
             <div class="cine-info peliculas">
