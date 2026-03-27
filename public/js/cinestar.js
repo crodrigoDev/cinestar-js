@@ -9,14 +9,14 @@ export async function getCines() {
         const cine = doc.data()
         html += `
             <div class="contenido-cine">
-	        	    <img src="img/cine/${cine.id}.1.jpg" width="227" height="170"/>
+	        	    <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/cine/${cine.id}.1.jpg" width="227" height="170"/>
             	   	<div class="datos-cine">
        				   	<h4>${cine.RazonSocial}</h4><br/>
                 		<span>${cine.Direccion} - ${cine.Ciudad}<br/><br/>Teléfono: ${cine.Telefonos}</span>
                 	</div>
                 	<br/>
                 	<a href="#/cines/${cine.id}">
-                		<img src="img/varios/ico-info2.png" width="150" height="40"/>
+                		<img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/varios/ico-info2.png" width="150" height="40"/>
                 	</a>
 				</div> `
     });
@@ -75,7 +75,7 @@ export async function getCine(id) {
                 </div>
             </div>
             
-            <img src="img/cine/${datosCine.id}.1.jpg" alt="Interior del cine"/>
+            <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/cine/${datosCine.id}.1.jpg" alt="Interior del cine"/>
             <br/><br/><h4>Los horarios de cada función están sujetos a cambios sin previo aviso.</h4><br/>
             
             <div class="cine-info peliculas">
@@ -91,7 +91,7 @@ export async function getCine(id) {
             </div>
         </div>
         <div>
-            <img style="float:left;" src="img/cine/${datosCine.id}.2.jpg" alt="Promoción del cine"/>
+            <img style="float:left;" src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/cine/${datosCine.id}.2.jpg" alt="Promoción del cine"/>
             <span class="tx_gris">Precios de los juegos: desde S/1.00 en todos los Cine Star.<br/>
                 Horario de atención de juegos es de 12:00 m hasta las 10:30 pm. 
                 <br/><br/>
@@ -120,16 +120,16 @@ export async function getPeliculas(id) {
                     <br/>
                     <div class="boton-pelicula"> 
                         <a href="#/pelicula/${pelicula.id}">
-                            <img src="img/varios/btn-mas-info.jpg" width="120" height="30" alt="Ver info"/>
+                            <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/varios/btn-mas-info.jpg" width="120" height="30" alt="Ver info"/>
                         </a>
                     </div>
                     <div class="boton-pelicula"> 
                         <a href="https://www.youtube.com/v/${pelicula.Link}" target=_blank  onclick="return hs.htmlExpand(this, { objectType: 'iframe' } )" >
-                            <img src="img/varios/btn-trailer.jpg" width="120" height="30" alt="Ver trailer"/>
+                            <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/varios/btn-trailer.jpg" width="120" height="30" alt="Ver trailer"/>
                         </a>
                     </div> 
                 </div>
-                <img src="img/pelicula/${pelicula.id}.jpg" width="160" height="226"/><br/><br/>
+                <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/pelicula/${pelicula.id}.jpg" width="160" height="226"/><br/><br/>
             </div>
         `
     });
@@ -172,7 +172,7 @@ export async function getPelicula(id) {
                         </div>
                     </div>
                 </div>
-                <img src="img/pelicula/${datosPelicula.id}.jpg" width="160" height="226"><br/><br/>
+                <img src="https://eutbzzwxyuttavlmhxiw.supabase.co/storage/v1/object/public/imgCinestar/img/pelicula/${datosPelicula.id}.jpg" width="160" height="226"><br/><br/>
             </div>
             <div class="pelicula-video">
                 <embed src="https://www.youtube.com/v/${datosPelicula.Link}" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="580" height="400">
